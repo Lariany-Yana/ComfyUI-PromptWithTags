@@ -1,0 +1,15 @@
+[project]
+name = "promptwithtags"
+description = ""
+version = "1.0.0"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/Lariany-Yana/ComfyUI-PromptWithTags"
+#  Used by Comfy Registry https://registry.comfy.org
+
+[tool.comfy]
+PublisherId = "larianyana"
+DisplayName = "ComfyUI-PromptWithTags"
+Icon = "https://raw.githubusercontent.com/Lariany-Yana/ComfyUI-PromptWithTags/refs/heads/main/web/img/Icon.webp"
+Banner = "https://raw.githubusercontent.com/Lariany-Yana/ComfyUI-PromptWithTags/refs/heads/main/web/img/Banner.webp"
