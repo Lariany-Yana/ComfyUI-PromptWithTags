@@ -229,7 +229,8 @@ function createTag({ tag: entry, type, parent, level, lines, next }, words) {
   tag.dataset.level = level;
   tag.dataset.lines = lines;
   tag.toggleAttribute("data-next", next);
-  tag.title = type === "alias" ? `${entry.name} → ${parent.tag.name}` : entry.name;
+  const total = entry.count > 0 ? formatCount(entry.count) : "";
+  tag.title = [type === "implication" ? "imp" : type, type === "alias" ? `${entry.name} → ${parent.tag.name}` : entry.name, total].filter(Boolean).join(" | ");
 
   if (words.length) {
     const name = document.createElement("span");
@@ -239,10 +240,10 @@ function createTag({ tag: entry, type, parent, level, lines, next }, words) {
     tag.append(entry.name);
   }
 
-  if (entry.count > 0) {
+  if (total) {
     const count = document.createElement("span");
     count.className = "count";
-    count.textContent = formatCount(entry.count);
+    count.textContent = total;
     count.title = entry.count;
     tag.append(count);
   }
